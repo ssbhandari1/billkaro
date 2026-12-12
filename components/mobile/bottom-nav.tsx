@@ -113,7 +113,7 @@ export function BottomNav() {
                 )}
   
                 <div className="relative z-10">
-                  {React.cloneElement(item.icon as React.ReactElement, {
+                  {React.cloneElement(item.icon as React.ReactElement | any, {
                     className: 'h-5 w-5',
                     strokeWidth: item.active ? 2.5 : 2,
                   })}

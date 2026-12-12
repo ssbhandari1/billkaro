@@ -5,9 +5,11 @@ import { useAuth } from '@/lib/auth-context';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Check, LogOut, ChevronRight } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function SettingsPage() {
   const { user, logout } = useAuth();
+  const router = useRouter();
   const [businessInfo, setBusinessInfo] = useState({
     name: user?.businessName || '',
     gstNumber: user?.gstNumber || '',
@@ -17,6 +19,11 @@ export default function SettingsPage() {
 
   const [companySeal, setCompanySeal] = useState<string | null>(null);
   const [savedMessage, setSavedMessage] = useState('');
+
+  const handleLogout = () => {
+    logout();
+    router.replace('/login');
+  };
 
   const handleBusinessInfoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -203,7 +210,7 @@ export default function SettingsPage() {
         <p className="text-[11px] uppercase tracking-[0.15em] font-bold text-muted-foreground px-1">ACCOUNT</p>
 
         <button
-          onClick={logout}
+        onClick={handleLogout}
           className="w-full bg-card rounded-2xl p-4 border border-border/60 flex items-center justify-between hover:border-red-500/30 transition-all text-left shadow-sm"
         >
           <div className="flex items-center gap-3">

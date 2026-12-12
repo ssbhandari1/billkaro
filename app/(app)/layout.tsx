@@ -1,16 +1,25 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { AuthProvider } from '@/lib/auth-context';
 import { DataProvider } from '@/lib/data-context';
 import { MobileHeader } from '@/components/mobile/mobile-header';
 import { BottomNav } from '@/components/mobile/bottom-nav';
+import { useRouter } from 'next/navigation';
 
 function AppLayoutContent({ children }: { children: ReactNode }) {
-  // const { user } = useAuth();
-    // Replace these with your actual hooks
-    const user = { name: "Rahul Kumar", businessName: "Rahul Enterprises Pvt. Ltd." };
+  const { user, isLoading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      router.replace('/');
+    }
+  }, [user, isLoading]);
+  if (isLoading) return null;
+
+  if (!user) return null;
 
   return (
     <div className="h-screen w-full bg-background flex flex-col">
